@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme-init.js"></script>
+  <title>Cart — Artique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appNav"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Cart</li>
+        </ol>
+      </nav>
+      <h1 class="display-font h2 mb-2">Shopping Cart</h1>
+      <p class="text-muted-artique mb-0">Review and place your order.</p>
+      <div class="cart-hero-strip">
+        <span class="cart-hero-chip"><i class="bi bi-lock"></i> Secure Checkout</span>
+        <span class="cart-hero-chip"><i class="bi bi-truck"></i> Fast Delivery</span>
+        <span class="cart-hero-chip"><i class="bi bi-arrow-counterclockwise"></i> Easy Returns</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-padding pt-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Cart items</h5>
+              <button class="btn btn-sm btn-outline-artique" id="clearCartBtn"><i class="bi bi-trash me-1"></i>Clear</button>
+            </div>
+            <div id="cartLines"></div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="stat-card">
+            <h5 class="mb-3">Summary</h5>
+            <div class="d-flex justify-content-between small mb-2"><span class="text-muted-artique">Subtotal</span><span id="sumSubtotal">$0</span></div>
+            <div class="d-flex justify-content-between small mb-2"><span class="text-muted-artique">Shipping</span><span id="sumShipping">$0</span></div>
+            <div class="d-flex justify-content-between small mb-3"><span class="text-muted-artique">Tax (5%)</span><span id="sumTax">$0</span></div>
+            <hr class="border-artique">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <strong>Total</strong>
+              <strong id="sumTotal">$0</strong>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small" for="payMethod">Payment</label>
+              <select class="form-select" id="payMethod">
+                <option value="cod">Cash on delivery (demo)</option>
+                <option value="upi">UPI (demo)</option>
+                <option value="card">Card (demo)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small" for="orderNote">Note (optional)</label>
+              <textarea class="form-control" id="orderNote" rows="2" placeholder="Gift wrap, delivery notes…"></textarea>
+            </div>
+            <button class="btn btn-artique w-100" id="checkoutBtn"><i class="bi bi-lock me-2"></i>Place order</button>
+            <p class="small text-muted-artique mt-3 mb-0">This is a static demo. No real payment is processed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/currency.js"></script>
+  <script>
+    (function () {
+      // Currency-aware money formatter
+      var RATES   = { USD: 1, INR: 83.5, EUR: 0.92, YEN: 149.5 };
+      var SYMBOLS = { USD: '$', INR: '\u20b9', EUR: '\u20ac', YEN: '\u00a5' };
+      function money(n) {
+        var code = localStorage.getItem('artique_currency') || 'USD';
+        var rate = RATES[code] || 1;
+        var sym  = SYMBOLS[code] || '$';
+        var converted = Number(n || 0) * rate;
+        if (code === 'YEN') return sym + Math.round(converted);
+        return sym + (Math.round(converted * 100) / 100).toFixed(2);
+      }
+
+      function render() {
+        var wrap = document.getElementById("cartLines");
+        var t = Artique.cartTotals();
+        if (!wrap) return;
+
+        document.getElementById("sumSubtotal").textContent = money(t.subtotal);
+        document.getElementById("sumShipping").textContent = money(t.shipping);
+        document.getElementById("sumTax").textContent = money(t.tax);
+        document.getElementById("sumTotal").textContent = money(t.total);
+
+        if (!t.lines.length) {
+          wrap.innerHTML = '<div class="empty-state"><i class="bi bi-bag display-4 text-muted-artique"></i><p class="mt-3 text-muted-artique mb-3">Your cart is empty.</p><a class="btn btn-outline-artique" href="marketplace.html">Browse marketplace</a></div>';
+          document.getElementById("checkoutBtn").disabled = true;
+          return;
+        }
+        document.getElementById("checkoutBtn").disabled = false;
+
+        wrap.innerHTML = t.lines.map(function (l) {
+          var p = l.product;
+          return (
+            '<div class="d-flex gap-3 align-items-center py-3 border-bottom border-artique">' +
+              '<img src="' + p.image + '" alt="' + p.name + '" style="width:84px;height:64px;object-fit:cover;border-radius:12px" />' +
+              '<div class="flex-grow-1">' +
+                '<div class="fw-semibold">' + p.name + '</div>' +
+                '<div class="small text-muted-artique">by ' + p.artisan + ' · ' + money(p.price) + '</div>' +
+              '</div>' +
+              '<div class="d-flex align-items-center gap-2">' +
+                '<button class="btn btn-sm btn-light border-artique js-dec" data-id="' + p.id + '"><i class="bi bi-dash"></i></button>' +
+                '<input class="form-control form-control-sm text-center js-qty" data-id="' + p.id + '" style="width:64px" type="number" min="1" value="' + l.qty + '">' +
+                '<button class="btn btn-sm btn-light border-artique js-inc" data-id="' + p.id + '"><i class="bi bi-plus"></i></button>' +
+              '</div>' +
+              '<div style="min-width:92px" class="text-end fw-semibold">' + money(l.subtotal) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.addEventListener("click", function (e) {
+        var inc = e.target.closest(".js-inc");
+        var dec = e.target.closest(".js-dec");
+        if (inc) {
+          var id1 = inc.dataset.id;
+          var current = (Artique.getCart() || []).find(function (x) { return Number(x.productId) === Number(id1); });
+          Artique.setCartQty(id1, Number(current?.qty || 1) + 1);
+          render();
+        }
+        if (dec) {
+          var id2 = dec.dataset.id;
+          var current2 = (Artique.getCart() || []).find(function (x) { return Number(x.productId) === Number(id2); });
+          Artique.setCartQty(id2, Math.max(1, Number(current2?.qty || 1) - 1));
+          render();
+        }
+      });
+
+      document.addEventListener("input", function (e) {
+        var qty = e.target.closest(".js-qty");
+        if (!qty) return;
+        Artique.setCartQty(qty.dataset.id, qty.value);
+        render();
+      });
+
+      document.getElementById("clearCartBtn").addEventListener("click", function () {
+        Artique.clearCart();
+        render();
+      });
+
+      document.getElementById("checkoutBtn").addEventListener("click", function () {
+        var res = Artique.placeOrder({ payment: document.getElementById("payMethod").value, note: document.getElementById("orderNote").value });
+        if (!res.ok) { Artique.showToast(res.message || "Checkout failed", "error"); return; }
+        Artique.showToast(Artique.t("toast_checkout_done"));
+        setTimeout(function () { window.location.href = "orders.html"; }, 800);
+      });
+
+      window.addEventListener("artique:cart-changed", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
+

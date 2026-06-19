@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme-init.js"></script>
+  <title>Messages — Artique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appNav"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Messages</li>
+        </ol>
+      </nav>
+      <h1 class="display-font h2 mb-2">Customer–Artisan Chat</h1>
+      <p class="text-muted-artique mb-0">Demo chat UI (no real-time backend).</p>
+    </div>
+  </header>
+
+  <main class="section-padding pt-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="stat-card">
+            <h5 class="mb-3">Conversations</h5>
+            <div class="vstack gap-2" id="threadList"></div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="stat-card d-flex flex-column" style="min-height:520px">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h5 class="mb-0" id="threadTitle">Select a chat</h5>
+                <div class="small text-muted-artique" id="threadSubtitle">Ask about custom orders, sizes, and delivery.</div>
+              </div>
+              <button class="btn btn-sm btn-outline-artique" id="newNotif"><i class="bi bi-bell me-1"></i>Notify (demo)</button>
+            </div>
+            <div class="flex-grow-1 overflow-auto border border-artique rounded p-3 bg-surface" id="chatBox" style="max-height:360px"></div>
+            <div class="mt-3">
+              <div class="input-group">
+                <input type="text" class="form-control" id="chatInput" placeholder="Type a message…">
+                <button class="btn btn-artique" id="sendBtn"><i class="bi bi-send"></i></button>
+              </div>
+              <div class="small text-muted-artique mt-2">Tip: try “Can you make it in blue?”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    (function () {
+      var user = Artique.getCurrentUser && Artique.getCurrentUser();
+      var role = user ? user.role : "guest";
+
+      var threads = [
+        { id: "t1", name: "Maya Chen", meta: "Custom basket sizing", messages: [
+          { from: "them", text: "Hi! Do you make baskets in 14-inch size?" },
+          { from: "me", text: "Yes — I can customize the size. What color do you prefer?" }
+        ]},
+        { id: "t2", name: "James Okafor", meta: "Ceramic vase delivery", messages: [
+          { from: "them", text: "How long does shipping take for the vase?" },
+          { from: "me", text: "Usually 3–5 days in the city. I’ll pack it safely." }
+        ]},
+        { id: "t3", name: "Support", meta: "Order help", messages: [
+          { from: "them", text: "Hello! How can we help you today?" }
+        ]},
+      ];
+
+      var activeId = threads[0].id;
+
+      function renderThreads() {
+        var list = document.getElementById("threadList");
+        list.innerHTML = threads.map(function (t) {
+          var active = t.id === activeId ? "border-2" : "";
+          return (
+            '<button class="btn text-start p-3 rounded border border-artique bg-surface js-thread ' + active + '" data-id="' + t.id + '" type="button">' +
+              '<div class="d-flex justify-content-between align-items-center">' +
+                '<strong>' + t.name + '</strong>' +
+                '<span class="badge bg-success-subtle text-success">' + (role === "artisan" ? "Customer" : "Artisan") + '</span>' +
+              '</div>' +
+              '<div class="small text-muted-artique">' + t.meta + '</div>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function renderChat() {
+        var t = threads.find(function (x) { return x.id === activeId; });
+        var title = document.getElementById("threadTitle");
+        var sub = document.getElementById("threadSubtitle");
+        var box = document.getElementById("chatBox");
+        if (!t) return;
+        title.textContent = t.name;
+        sub.textContent = t.meta;
+        box.innerHTML = t.messages.map(function (m) {
+          var isMe = m.from === "me";
+          return (
+            '<div class="d-flex ' + (isMe ? "justify-content-end" : "justify-content-start") + ' mb-2">' +
+              '<div class="px-3 py-2 rounded ' + (isMe ? "text-white" : "") + '" style="max-width:75%;background:' + (isMe ? "var(--artique-primary)" : "rgba(45,74,62,0.08)") + '">' +
+                '<div class="small">' + m.text + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function send() {
+        var input = document.getElementById("chatInput");
+        var txt = (input.value || "").trim();
+        if (!txt) return;
+        var t = threads.find(function (x) { return x.id === activeId; });
+        t.messages.push({ from: "me", text: txt });
+        input.value = "";
+        renderChat();
+        setTimeout(function () {
+          t.messages.push({ from: "them", text: "Thanks! I’ll get back to you shortly (demo)." });
+          renderChat();
+        }, 700);
+      }
+
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest(".js-thread");
+        if (btn) {
+          activeId = btn.dataset.id;
+          renderThreads();
+          renderChat();
+        }
+      });
+      document.getElementById("sendBtn").addEventListener("click", send);
+      document.getElementById("chatInput").addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
+      document.getElementById("newNotif").addEventListener("click", function () {
+        Artique.addNotification({ title: "Live chat", body: "A new message arrived in Messages (demo)." });
+        Artique.showToast("Notification added");
+      });
+
+      renderThreads();
+      renderChat();
+    })();
+  </script>
+</body>
+</html>
+

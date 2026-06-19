@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme-init.js"></script>
+  <title>Community & Blog — Artique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+    .display-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .breadcrumb-item a {
+      color: #e07a5f;
+      text-decoration: none;
+    }
+
+    /* ── Story Cards ── */
+    .story-card {
+      background-color: #1a1513;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.35s;
+    }
+
+    .story-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(224, 122, 95, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .story-card .img-placeholder {
+      width: 100%;
+      height: 200px;
+      background-color: #2a2421;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-card .card-inner {
+      padding: 1.25rem 1.4rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .story-card .cat-badge {
+      display: inline-block;
+      background: rgba(196, 92, 62, 0.15);
+      color: #e07a5f;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.65rem;
+      width: fit-content;
+    }
+
+    .story-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .story-card p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1.1rem;
+    }
+
+    .read-btn {
+      display: inline-block;
+      padding: 0.45rem 1.1rem;
+      border: 1px solid #e07a5f;
+      color: #e07a5f;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+      width: fit-content;
+    }
+
+    .read-btn:hover {
+      background: #e07a5f;
+      color: #fff;
+    }
+
+    /* ── Filter Tabs ── */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-tab {
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.55);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-tab:hover,
+    .filter-tab.active {
+      border-color: #e07a5f;
+      color: #e07a5f;
+      background: rgba(224, 122, 95, 0.08);
+    }
+
+    /* ── Section heading accent ── */
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 700;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.25rem;
+      position: relative;
+    }
+
+    .section-heading::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 42px;
+      height: 3px;
+      background: #e07a5f;
+      border-radius: 2px;
+    }
+
+    /* ── Events Sidebar ── */
+    .events-sidebar {
+      background-color: #1a1513;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .events-sidebar h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+
+    .event-item {
+      border-left: 3px solid #e07a5f;
+      padding-left: 1rem;
+      margin-bottom: 1.4rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .event-item:hover {
+      opacity: 0.85;
+    }
+
+    .event-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .event-date {
+      color: #e07a5f;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .event-item h4 {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .event-item p {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+      line-height: 1.5;
+    }
+
+    .book-btn {
+      color: #e07a5f;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .book-btn:hover {
+      opacity: 0.75;
+    }
+
+    /* ── Modal ── */
+    .artique-modal .modal-content {
+      background: #16100e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+      color: #fff;
+    }
+
+    .artique-modal .modal-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .artique-modal .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .artique-modal .btn-close {
+      filter: invert(1) opacity(0.6);
+    }
+
+    .artique-modal .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-meta-tag {
+      display: inline-block;
+      background: rgba(196, 92, 62, 0.15);
+      color: #e07a5f;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-story-body {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .booking-input {
+      width: 100%;
+      background: #1a1513;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      color: #fff;
+      outline: none;
+      font-size: 0.875rem;
+      transition: border-color 0.2s;
+    }
+
+    .booking-input:focus {
+      border-color: #e07a5f;
+    }
+
+    .booking-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #e07a5f;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .booking-submit {
+      background: #e07a5f;
+      color: #120e0d;
+      border: none;
+      padding: 0.75rem 1.75rem;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background 0.2s;
+    }
+
+    .booking-submit:hover {
+      background: #f2846b;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 991px) {
+      .events-sidebar {
+        position: static;
+        margin-top: 2rem;
+      }
+    }
+
+    @media (max-width: 575px) {
+      .story-card .img-placeholder {
+        height: 160px;
+      }
+
+      .section-heading {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="appNav"></div>
+
+  <header class="page-header page-header-visual community-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Community</li>
+        </ol>
+      </nav>
+      <h1 class="display-font h2 mb-2">Community & Blog</h1>
+      <p class="text-muted-artique mb-0">Stories & events from local makers.</p>
+      <div class="hero-animated-strip mt-2">
+        <span class="hero-strip-chip"><i class="bi bi-newspaper"></i> Maker Stories</span>
+        <span class="hero-strip-chip"><i class="bi bi-calendar-event"></i> Events</span>
+        <span class="hero-strip-chip"><i class="bi bi-chat-heart"></i> Connect</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-padding pt-4">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- ── Left: Artisan Stories ── -->
+        <div class="col-lg-8">
+          <h2 class="section-heading mb-4">Artisan Stories</h2>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-cat="all">All</button>
+            <button class="filter-tab" data-cat="Clay Art">Clay Art</button>
+            <button class="filter-tab" data-cat="Heritage">Heritage</button>
+            <button class="filter-tab" data-cat="Woodcraft">Woodcraft</button>
+            <button class="filter-tab" data-cat="Textile">Textile</button>
+          </div>
+
+          <!-- Cards Grid -->
+          <div class="row g-4 row-cols-1 row-cols-sm-2" id="postGrid">
+
+            <div class="col story-col" data-cat="Clay Art">
+              <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=80"
+                  class="img-placeholder" style="width:100%;height:200px;object-fit:cover;" alt="Earth & Fire">
+                <div class="card-inner">
+                  <span class="cat-badge">Clay Art</span>
+                  <h3>Earth &amp; Fire</h3>
+                  <p>Discover the ancient heritage behind shaping raw, hand-molded local clay. From traditional
+                    terracotta pottery to contemporary home décor, learn how regional artisans keep this soulful craft
+                    alive.</p>
+                  <button class="read-btn js-read-story" data-title="Earth & Fire" data-cat="Clay Art"
+                    data-body="Deep in the red-clay villages of Tamil Nadu, potters wake before sunrise to work the wheel. The craft passed down through generations is not merely a skill — it is a language. Every vessel carries the fingerprints of its maker, the memory of the earth, and the patience of fire. This story takes you into those workshops, where tradition and touch shape something that lasts.">
+                    Read Story →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col story-col" data-cat="Woodcraft">
+              <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80"
+                  class="img-placeholder" style="width:100%;height:200px;object-fit:cover;" alt="Stories in Timber">
+                <div class="card-inner">
+                  <span class="cat-badge">Woodcraft</span>
+                  <h3>Stories in Timber</h3>
+                  <p>Meet the local woodcarvers bringing fluid patterns and traditional motifs out of solid blocks of
+                    timber. Lifelong techniques and hand tools turn raw wood into intricate structural art.</p>
+                  <button class="read-btn js-read-story" data-title="Stories in Timber" data-cat="Woodcraft"
+                    data-body="A single block of rosewood can hold a hundred stories. In the workshops of Saharanpur and Coorg, carvers spend weeks tracing leaves, lotuses, and mythological scenes into grain and knot. These are not products — they are heirlooms in the making. We follow three woodcarvers across a season to understand what it means to give your life to a piece of wood.">
+                    Read Story →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col story-col" data-cat="Heritage">
+              <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600&q=80"
+                  class="img-placeholder" style="width:100%;height:200px;object-fit:cover;" alt="Behind the Wheel">
+                <div class="card-inner">
+                  <span class="cat-badge">Heritage</span>
+                  <h3>Behind the Wheel</h3>
+                  <p>A peek into glazing, firing, and the calm rhythm of the master pottery wheel — where silence speaks
+                    louder than words.</p>
+                  <button class="read-btn js-read-story" data-title="Behind the Wheel" data-cat="Heritage"
+                    data-body="There is a meditative quality to the pottery wheel that no machine can replicate. The hands of a master potter move with muscle memory built over decades — pressing, pulling, coaxing the clay into form. This feature visits three studios where the wheel is still hand-kicked, and where each bowl is considered a small biography of its maker.">
+                    Read Story →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col story-col" data-cat="Textile">
+              <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" class="img-placeholder"
+                  style="width:100%;height:200px;object-fit:cover;" alt="Handloom Secrets">
+                <div class="card-inner">
+                  <span class="cat-badge">Textile</span>
+                  <h3>Handloom Secrets</h3>
+                  <p>How local weavers preserve intricate geometric patterns and pass them forward — one thread, one
+                    generation at a time.</p>
+                  <button class="read-btn js-read-story" data-title="Handloom Secrets" data-cat="Textile"
+                    data-body="The loom is the world's oldest computer. Each warp and weft thread is a binary decision — over or under — and thousands of decisions per metre produce patterns of extraordinary complexity. In Pochampally and Kancheepuram, weavers are guardians of geometric vocabularies that predate written language. We sit with them for a week to learn what patience really looks like.">
+                    Read Story →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /postGrid -->
+        </div>
+
+        <!-- ── Right: Upcoming Events ── -->
+        <div class="col-lg-4 events-sidebar-col">
+          <div class="events-sidebar">
+            <h2>Upcoming Events</h2>
+
+            <div class="event-item" data-event="Handloom Heritage Exhibition" data-date="Sat, Jun 20 · 10:00 AM"
+              data-desc="Meet local weavers and view live demonstrations of traditional loom setups. Tickets are free but registration is required.">
+              <span class="event-date">Sat, Jun 20 · 10:00 AM</span>
+              <h4>Handloom Heritage Exhibition</h4>
+              <p>Meet local weavers and view live demonstrations of traditional loom setups.</p>
+              <button class="book-btn">Book Spot →</button>
+            </div>
+
+            <div class="event-item" data-event="Terracotta Clay Mixer" data-date="Sun, Jun 28 · 2:00 PM"
+              data-desc="An interactive weekend studio session focused on hand-building rustic pottery pieces. All materials included.">
+              <span class="event-date">Sun, Jun 28 · 2:00 PM</span>
+              <h4>Terracotta Clay Mixer</h4>
+              <p>An interactive weekend studio session focused on hand-building rustic pottery pieces.</p>
+              <button class="book-btn">Book Spot →</button>
+            </div>
+
+            <div class="event-item" data-event="Woodcraft Open Studio" data-date="Fri, Jul 4 · 11:00 AM"
+              data-desc="Tour the open workshop of a master woodcarver. Watch a live carving demonstration and take home a mini craft kit.">
+              <span class="event-date">Fri, Jul 4 · 11:00 AM</span>
+              <h4>Woodcraft Open Studio</h4>
+              <p>Tour the open workshop of a master woodcarver with live carving demonstrations.</p>
+              <button class="book-btn">Book Spot →</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div><!-- /container -->
+  </main>
+
+  <!-- ── Story Modal ── -->
+  <div class="modal fade artique-modal" id="storyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="storyModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+                <img id="storyModalImg" src="" alt="" class="w-100 rounded mb-3" style="height:220px; object-fit:cover; display:block;">
+          <span class="modal-meta-tag" id="storyModalCat"></span>
+          <p class="modal-story-body" id="storyModalBody"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Booking Modal ── -->
+  <div class="modal fade artique-modal" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title display-font" id="bookingModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-3"
+            style="color:rgba(255,255,255,0.5); font-size:0.85rem; border-left:3px solid #e07a5f; padding-left:0.75rem;"
+            id="bookingModalDesc"></p>
+          <div class="mb-3">
+            <label class="booking-label">Full Name</label>
+            <input type="text" class="booking-input" id="bookingName" placeholder="Your name">
+          </div>
+          <div class="mb-3">
+            <label class="booking-label">Email Address</label>
+            <input type="email" class="booking-input" id="bookingEmail" placeholder="name@example.com">
+          </div>
+          <div class="mb-4">
+            <label class="booking-label">Number of Attendees</label>
+            <select class="booking-input" id="bookingCount">
+              <option value="1">1 Person</option>
+              <option value="2">2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">4+ People (Group)</option>
+            </select>
+          </div>
+          <div class="d-flex justify-content-end">
+            <button class="booking-submit" id="bookingConfirm">Confirm Reservation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/community.js"></script>
+</body>
+
+</html>

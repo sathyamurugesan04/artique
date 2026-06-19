@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme-init.js"></script>
+  <title>Artisan Dashboard — Artique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="appNav"></div>
+
+  <header class="page-header page-header-visual" style="background: linear-gradient(135deg, var(--artique-primary-dark) 0%, var(--artique-primary) 100%);">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        </ol>
+      </nav>
+      <h1 class="display-font h2 mb-2">Artisan Dashboard</h1>
+      <p class="text-muted-artique mb-0">Manage your listings, track orders, and grow your craft business.</p>
+      <div class="hero-animated-strip mt-2">
+        <span class="hero-strip-chip"><i class="bi bi-shop"></i> My Shop</span>
+        <span class="hero-strip-chip"><i class="bi bi-graph-up"></i> Analytics</span>
+        <span class="hero-strip-chip"><i class="bi bi-box-seam"></i> Inventory</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-padding pt-4">
+    <div class="container">
+
+      <!-- Welcome banner -->
+      <div class="stat-card mb-4 d-flex align-items-center gap-3 flex-wrap">
+        <div class="icon-wrap flex-shrink-0" style="width:52px;height:52px;font-size:1.5rem;">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <div class="flex-grow-1">
+          <h5 class="mb-1">Welcome back, <span id="dashUserName">Artisan</span>!</h5>
+          <p class="text-muted-artique small mb-0">Here's a snapshot of your shop activity.</p>
+        </div>
+        <a href="marketplace.html" class="btn btn-artique btn-sm">
+          <i class="bi bi-storefront me-1"></i>View My Listings
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+          <div class="stat-card d-flex align-items-center gap-3">
+            <div class="icon-wrap"><i class="bi bi-box-seam"></i></div>
+            <div>
+              <p class="text-muted-artique small mb-0">Products</p>
+              <h4 class="mb-0" id="dashProducts">—</h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="stat-card d-flex align-items-center gap-3">
+            <div class="icon-wrap"><i class="bi bi-receipt"></i></div>
+            <div>
+              <p class="text-muted-artique small mb-0">Orders</p>
+              <h4 class="mb-0" id="dashOrders">—</h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="stat-card d-flex align-items-center gap-3">
+            <div class="icon-wrap"><i class="bi bi-calendar-check"></i></div>
+            <div>
+              <p class="text-muted-artique small mb-0">Workshops</p>
+              <h4 class="mb-0" id="dashWorkshops">3</h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="stat-card d-flex align-items-center gap-3">
+            <div class="icon-wrap"><i class="bi bi-star-half"></i></div>
+            <div>
+              <p class="text-muted-artique small mb-0">Avg Rating</p>
+              <h4 class="mb-0">4.8</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- My Listings -->
+        <div class="col-lg-8">
+          <div class="stat-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">My Listings</h5>
+              <a href="marketplace.html" class="btn btn-sm btn-outline-artique"><i class="bi bi-plus-lg me-1"></i>Add Product</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead>
+                  <tr class="text-muted-artique small">
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th class="text-end">Price</th>
+                    <th class="text-end">Stock</th>
+                    <th class="text-end">Rating</th>
+                  </tr>
+                </thead>
+                <tbody id="dashProductRows">
+                  <tr><td colspan="5" class="text-muted-artique text-center py-4">Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div class="col-lg-4">
+          <div class="stat-card mb-3">
+            <h6 class="mb-3 text-muted-artique small text-uppercase fw-semibold">Quick Actions</h6>
+            <div class="d-grid gap-2">
+              <a href="workshops.html" class="btn btn-outline-artique text-start">
+                <i class="bi bi-calendar-plus me-2"></i>Manage Workshops
+              </a>
+              <a href="orders.html" class="btn btn-outline-artique text-start">
+                <i class="bi bi-receipt me-2"></i>View Orders
+              </a>
+              <a href="messages.html" class="btn btn-outline-artique text-start">
+                <i class="bi bi-chat-dots me-2"></i>Messages
+              </a>
+              <a href="community.html" class="btn btn-outline-artique text-start">
+                <i class="bi bi-people me-2"></i>Community
+              </a>
+              <a href="contact.html" class="btn btn-outline-artique text-start">
+                <i class="bi bi-headset me-2"></i>Support
+              </a>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <h6 class="mb-3 text-muted-artique small text-uppercase fw-semibold">Account</h6>
+            <p class="small text-muted-artique mb-3">Signed in as <strong id="dashUserEmail">artisan</strong></p>
+            <button class="btn btn-sm btn-outline-artique w-100" id="dashLogout">
+              <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    (function () {
+      // Populate user name
+      var name = localStorage.getItem('artique_name') || 'Artisan';
+      var userEl = document.getElementById('dashUserName');
+      var emailEl = document.getElementById('dashUserEmail');
+      if (userEl) userEl.textContent = name;
+      if (emailEl) emailEl.textContent = name;
+
+      // Stats
+      function readJSON(key, fb) {
+        try { return JSON.parse(localStorage.getItem(key) || ''); } catch { return fb; }
+      }
+      var products = (window.Artique && Artique.getProducts && Artique.getProducts()) || [];
+      var orders = readJSON((window.Artique && Artique.KEYS && Artique.KEYS.ORDERS) || 'artique_orders', []);
+      var pEl = document.getElementById('dashProducts');
+      var oEl = document.getElementById('dashOrders');
+      if (pEl) pEl.textContent = String(products.length);
+      if (oEl) oEl.textContent = String(orders.length);
+
+      // Product table
+      var tbody = document.getElementById('dashProductRows');
+      if (tbody && products.length) {
+        tbody.innerHTML = products.slice(0, 8).map(function (p) {
+          return '<tr>' +
+            '<td class="fw-medium">' + p.name + '</td>' +
+            '<td><span class="badge badge-craft rounded-pill">' + p.category + '</span></td>' +
+            '<td class="text-end text-artique-primary fw-semibold">$' + p.price + '</td>' +
+            '<td class="text-end">' + (p.stock || '—') + '</td>' +
+            '<td class="text-end"><i class="bi bi-star-fill text-warning me-1"></i>' + p.rating + '</td>' +
+            '</tr>';
+        }).join('');
+      } else if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-muted-artique text-center py-4">No products found.</td></tr>';
+      }
+
+      // Sign out
+      var logoutBtn = document.getElementById('dashLogout');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          localStorage.removeItem('artique_user');
+          localStorage.removeItem('artique_name');
+          window.location.href = 'login.html';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

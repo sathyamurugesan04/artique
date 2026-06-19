@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme-init.js"></script>
+  <title>Artique — Discover Local Artisans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+    /* Main brand name color-shifting gradient text */
+    .brand-highlight {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      display: inline-block;
+      background: linear-gradient(45deg, #c45c3e, #e07a5f, #3d5a80, #c45c3e);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      animation: colorShift 6s ease infinite;
+    }
+
+    /* Interactive Display Box styling replacing the image */
+    .artique-display-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #1a1513;
+      border: 2px solid rgba(196, 92, 62, 0.3);
+      border-radius: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.5s ease;
+      cursor: pointer;
+    }
+
+    /* Smooth zoom effect on card hover */
+    .artique-display-card:hover {
+      transform: scale(1.04);
+      border-color: rgba(196, 92, 62, 0.8);
+    }
+
+    /* Animated glowing text inside the box */
+    .display-brand-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      letter-spacing: 2px;
+      background: linear-gradient(45deg, #c45c3e, #f4a261, #e76f51, #c45c3e);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      color: transparent;
+      animation: colorShift 5s linear infinite;
+      margin: 0;
+      z-index: 2;
+    }
+
+    .display-subtext {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 6px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 10px;
+      z-index: 2;
+    }
+
+    /* Ambient back-glow animation */
+    .card-glow-effect {
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle, rgba(196, 92, 62, 0.15) 0%, transparent 60%);
+      animation: rotateGlow 10s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes colorShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes rotateGlow {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="appNav"></div>
+
+  <header class="hero-section">
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="hero-badge">Local artisans, handcrafted with care</span>
+          <h1 class="hero-title display-font">Discover unique crafts from <span class="brand-highlight">Artique</span>
+          </h1>
+          <p class="lead text-muted-artique mb-4">Artique connects you with talented local makers — pottery, textiles,
+            woodwork, and more. Shop authentic pieces and book hands-on workshops.</p>
+          <form class="hero-search mb-4" id="heroSearch" action="marketplace.html" method="get" role="search">
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-transparent border-artique"><i class="bi bi-search"></i></span>
+              <input type="search" class="form-control border-start-0" name="q"
+                placeholder="Search baskets, pottery, woodwork…" aria-label="Search marketplace">
+              <button class="btn btn-artique" type="submit">Search</button>
+            </div>
+          </form>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="marketplace.html" class="btn btn-artique btn-lg">Explore Marketplace</a>
+            <a href="workshops.html" class="btn btn-outline-artique btn-lg">Book a Workshop</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="artique-display-card">
+            <div class="card-glow-effect"></div>
+            <h2 class="display-brand-text">Artique</h2>
+            <p class="display-subtext">HANDCRAFTED & UNFILTERED</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section-padding bg-surface border-top border-artique">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-md-4 stat-box">
+          <div class="stat-num">120+</div>
+          <p class="text-muted-artique mb-0">Local Artisans</p>
+        </div>
+        <div class="col-md-4 stat-box">
+          <div class="stat-num">2.4k</div>
+          <p class="text-muted-artique mb-0">Handmade Products</p>
+        </div>
+        <div class="col-md-4 stat-box">
+          <div class="stat-num">85</div>
+          <p class="text-muted-artique mb-0">Weekly Workshops</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container text-center">
+      <h2 class="section-title display-font">How Artique works</h2>
+      <p class="section-subtitle">Three simple steps to support local creativity</p>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="artique-card p-4 text-center h-100">
+            <div class="icon-wrap mx-auto mb-3 rounded-circle d-inline-flex align-items-center justify-content-center"
+              style="width:64px;height:64px;background:rgba(196,92,62,0.12);color:var(--artique-primary);font-size:1.5rem;">
+              <i class="bi bi-search"></i>
+            </div>
+            <h5>Discover</h5>
+            <p class="text-muted-artique small mb-0">Browse artisans and crafts by category, location, and style.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="artique-card p-4 text-center h-100">
+            <div class="icon-wrap mx-auto mb-3 rounded-circle d-inline-flex align-items-center justify-content-center"
+              style="width:64px;height:64px;background:rgba(196,92,62,0.12);color:var(--artique-primary);font-size:1.5rem;">
+              <i class="bi bi-bag-heart"></i>
+            </div>
+            <h5>Shop</h5>
+            <p class="text-muted-artique small mb-0">Purchase one-of-a-kind pieces directly from makers.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="artique-card p-4 text-center h-100">
+            <div class="icon-wrap mx-auto mb-3 rounded-circle d-inline-flex align-items-center justify-content-center"
+              style="width:64px;height:64px;background:rgba(196,92,62,0.12);color:var(--artique-primary);font-size:1.5rem;">
+              <i class="bi bi-calendar-event"></i>
+            </div>
+            <h5>Learn</h5>
+            <p class="text-muted-artique small mb-0">Join in-person workshops and learn traditional techniques.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-surface border-top border-artique">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <h2 class="section-title display-font mb-1">Featured artisans</h2>
+          <p class="text-muted-artique mb-0">Meet makers in your area</p>
+        </div>
+        <a href="marketplace.html" class="btn btn-outline-artique">View all</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="artique-card">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80"
+              style="width:100%;height:220px;object-fit:cover;object-position:center center;" alt="Maya Chen">
+            <div class="card-body">
+              <span class="badge badge-craft rounded-pill">Textiles</span>
+              <h5 class="mt-2 mb-1">Maya Chen</h5>
+              <p class="text-muted-artique small">Handwoven baskets & indigo dye</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="artique-card">
+            <img src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?w=600&q=80"
+              style="width:100%;height:220px;object-fit:cover;object-position:center center;" alt="James Okafor">
+            <div class="card-body">
+              <span class="badge badge-craft rounded-pill">Pottery</span>
+              <h5 class="mt-2 mb-1">James Okafor</h5>
+              <p class="text-muted-artique small">Stoneware & glazed ceramics</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="artique-card">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80"
+              style="width:100%;height:220px;object-fit:cover;object-position:center center;" alt="Elena Rossi">
+            <div class="card-body">
+              <span class="badge badge-craft rounded-pill">Woodwork</span>
+              <h5 class="mt-2 mb-1">Elena Rossi</h5>
+              <p class="text-muted-artique small">Live-edge furniture & kitchenware</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container text-center">
+      <h2 class="section-title display-font">Ready to explore?</h2>
+      <p class="text-muted-artique mb-4">Join thousands discovering local craftsmanship</p>
+      <a href="login.html" class="btn btn-artique btn-lg me-2">Get Started</a>
+      <a href="marketplace.html" class="btn btn-outline-artique btn-lg">Browse Marketplace</a>
+    </div>
+  </section>
+
+  <div id="appFooter"></div>
+  <!-- Sign‑In Prompt Modal -->
+  <div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signInModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="signInModalLabel">Sign in to explore the full Artique experience</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body d-flex justify-content-center gap-3">
+          <a href="login.html" class="btn btn-artique">Sign In</a>
+          <button type="button" class="btn btn-outline-artique" data-bs-dismiss="modal">Maybe Later</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/components.js"></script>
+</body>
+
+</html>

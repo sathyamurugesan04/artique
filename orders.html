@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme-init.js"></script>
+  <title>Orders — Artique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <div id="appNav"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Orders</li>
+        </ol>
+      </nav>
+      <h1 class="display-font h2 mb-2">Orders & Tracking</h1>
+      <p class="text-muted-artique mb-0">Track deliveries and view order history (demo).</p>
+    </div>
+  </header>
+
+  <main class="section-padding pt-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="stat-card">
+            <h5 class="mb-3">Your orders</h5>
+            <div id="orderList" class="vstack gap-2"></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+              <div>
+                <h5 class="mb-1" id="orderTitle">Select an order</h5>
+                <div class="small text-muted-artique" id="orderMeta">Place an order from the cart to see tracking.</div>
+              </div>
+              <a class="btn btn-sm btn-outline-artique" href="cart.html"><i class="bi bi-bag me-1"></i>Go to cart</a>
+            </div>
+
+            <div id="orderDetail"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    (function () {
+      var selectedId = null;
+
+      // Currency-aware money formatter
+      var RATES   = { USD: 1, INR: 83.5, EUR: 0.92, YEN: 149.5 };
+      var SYMBOLS = { USD: '$', INR: '\u20b9', EUR: '\u20ac', YEN: '\u00a5' };
+      function money(n) {
+        var code = localStorage.getItem('artique_currency') || 'USD';
+        var rate = RATES[code] || 1;
+        var sym  = SYMBOLS[code] || '$';
+        var converted = Number(n || 0) * rate;
+        if (code === 'YEN') return sym + Math.round(converted);
+        return sym + (Math.round(converted * 100) / 100).toFixed(2);
+      }
+
+      function renderList() {
+        var list = document.getElementById("orderList");
+        if (!list) return;
+        var orders = (Artique.getOrders && Artique.getOrders()) || [];
+        if (!orders.length) {
+          list.innerHTML = '<div class="small text-muted-artique">No orders yet.</div>';
+          return;
+        }
+        list.innerHTML = orders.map(function (o) {
+          var active = o.id === selectedId ? "border-2" : "";
+          return (
+            '<button class="btn text-start p-3 rounded border border-artique bg-surface js-order ' + active + '" data-id="' + o.id + '" type="button">' +
+            '<div class="d-flex justify-content-between align-items-center">' +
+            '<strong class="small">#' + o.id.split("_").pop() + '</strong>' +
+            '<span class="badge bg-primary-subtle text-primary">' + o.status + '</span>' +
+            '</div>' +
+            '<div class="small text-muted-artique">' + new Date(o.createdAt).toLocaleString() + '</div>' +
+            '<div class="small">Total: <strong>' + money(o.totals.total) + '</strong></div>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function renderDetail() {
+        var title = document.getElementById("orderTitle");
+        var meta = document.getElementById("orderMeta");
+        var box = document.getElementById("orderDetail");
+        var orders = (Artique.getOrders && Artique.getOrders()) || [];
+        var o = orders.find(function (x) { return x.id === selectedId; });
+        if (!o) {
+          if (title) title.textContent = "Select an order";
+          if (meta) meta.textContent = "Place an order from the cart to see tracking.";
+          if (box) box.innerHTML = "";
+          return;
+        }
+
+        if (title) title.textContent = "Order " + o.id;
+        if (meta) meta.textContent = "Payment: " + o.payment.toUpperCase() + " · Status: " + o.status;
+
+        var steps = o.tracking?.steps || [];
+        var current = Number(o.tracking?.current || 0);
+        var track = steps.map(function (s, idx) {
+          var done = idx <= current;
+          return (
+            '<div class="d-flex gap-2 align-items-center mb-2">' +
+            '<i class="bi ' + (done ? "bi-check-circle-fill text-success" : "bi-circle text-muted") + '"></i>' +
+            '<div class="' + (done ? "" : "text-muted-artique") + '">' + s + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        var items = o.items.map(function (it) {
+          return (
+            '<div class="d-flex justify-content-between small py-2 border-bottom border-artique">' +
+            '<span>' + it.name + ' <span class="text-muted-artique">× ' + it.qty + '</span></span>' +
+            '<span>' + money(Number(it.price) * Number(it.qty)) + '</span>' +
+            '</div>'
+          );
+        }).join("");
+
+        box.innerHTML =
+          '<div class="row g-4">' +
+          '<div class="col-md-6">' +
+          '<h6 class="mb-2">Tracking</h6>' +
+          '<div class="p-3 rounded border border-artique bg-surface">' + track + '</div>' +
+          '</div>' +
+          '<div class="col-md-6">' +
+          '<h6 class="mb-2">Items</h6>' +
+          '<div class="p-3 rounded border border-artique bg-surface">' + items + '</div>' +
+          '<div class="d-flex justify-content-between small mt-3"><span class="text-muted-artique">Total</span><strong>' + money(o.totals.total) + '</strong></div>' +
+          '</div>' +
+          '</div>';
+      }
+
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest(".js-order");
+        if (!btn) return;
+        selectedId = btn.dataset.id;
+        renderList();
+        renderDetail();
+      });
+
+      var first = ((Artique.getOrders && Artique.getOrders()) || [])[0];
+      selectedId = first ? first.id : null;
+      renderList();
+      renderDetail();
+    })();
+  </script>
+</body>
+
+</html>
